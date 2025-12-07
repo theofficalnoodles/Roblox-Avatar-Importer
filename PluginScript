@@ -1,0 +1,17 @@
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+
+local function getAvatar(userId)
+    local success, data = pcall(function()
+        return HttpService:GetAsync("https://avatar.roblox.com/v1/users/" .. userId .. "/avatar")
+    end)
+    if success then
+        local desc = Players:CreateHumanoidModelFromDescription(
+            HttpService:JSONDecode(data), Enum.HumanoidRigType.R15
+        )
+        desc.Parent = workspace
+        return desc
+    end
+end
+
+-- GUI button calls: getAvatar(input.Text)
